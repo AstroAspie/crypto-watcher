@@ -1,5 +1,7 @@
 # crypto-watcher
 
+Published at: https://crypto-watcher-umber.vercel.app/
+
 ## Setup
 
 Install the dependencies:
