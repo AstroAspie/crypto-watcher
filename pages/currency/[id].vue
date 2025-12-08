@@ -16,12 +16,14 @@ const coin = data.value[0]
           <th>Market Cap</th>
         </tr>
       </thead>
-      <tr>
-        <td>{{ coin.symbol }}</td>
-        <td>{{ coin.rank }}</td>
-        <td>{{ coin.price_usd }}</td>
-        <td>{{ coin.market_cap_usd }}</td>
-      </tr>
+      <tbody>
+        <tr>
+          <td>{{ coin.symbol }}</td>
+          <td>{{ coin.rank }}</td>
+          <td>{{ coin.price_usd }}</td>
+          <td>{{ coin.market_cap_usd }}</td>
+        </tr>
+      </tbody>
     </table>
   </div>
 </template>
