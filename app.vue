@@ -1,11 +1,13 @@
 <template>
-  <NuxtLayout>
-    <NuxtPage />
-  </NuxtLayout>
+  <v-app>
+    <NuxtLayout>
+      <NuxtPage />
+    </NuxtLayout>
+  </v-app>
 </template>
 
 <style>
-* {
-  background-color: #363636;
+html {
+  background-color: #121212;
 }
 </style>

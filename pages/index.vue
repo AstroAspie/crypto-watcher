@@ -1,87 +1,57 @@
 <script setup>
-const { data } = await useFetch('/api/tickers?limit=10')
+const { data } = await useFetch('/api/tickers/?start=0&limit=10')
+
+const tableHeaders = [
+  { title: 'Name', key: 'name' },
+  { title: 'Symbol', key: 'symbol' },
+  { title: 'Price', key: 'price_usd' },
+  { title: 'Details', key: 'details' },
+]
+
+const tableItems = computed(() => {
+  if (!data.value?.data) return []
+  return data.value.data.map(currency => ({
+    name: currency.name,
+    symbol: currency.symbol,
+    price_usd: currency.price_usd,
+    details: currency.id,
+  }))
+})
 </script>
 
 <template>
   <main>
-    <h1 class="title">Astr0's Crypto Watcher</h1>
-    <div class="container">
-      <table class="crypto-table">
-        <thead class="table-header">
+    <h1 class="text-primary text-h4 mb-6">Crypto Watcher</h1>
+    <v-table class="crypto-table" hover>
+      <thead>
         <tr>
-          <th>Name</th>
-          <th>Symbol</th>
-          <th>Price</th>
-          <th>Details</th>
+          <th v-for="header in tableHeaders" :key="header.key">{{ header.title }}</th>
         </tr>
-        </thead>
-        <tr v-for="currency in data.data" :key="currency.id" class="table-item">
-          <td>{{ currency.name }}</td>
-          <td>{{ currency.symbol }}</td>
-          <td>{{ currency.price_usd }}</td>
-          <td>
-            <NuxtLink :to="'/currency/' + currency.id">{{ currency.id }}</NuxtLink>
-          </td>
+      </thead>
+      <tbody>
+        <tr v-for="item in tableItems" :key="item.details">
+          <td class="font-weight-bold">{{ item.name }}</td>
+          <td>{{ item.symbol }}</td>
+          <td>{{ item.price_usd }}</td>
+          <td><NuxtLink :to="'/currency/' + item.details" class="text-primary">View Details</NuxtLink></td>
         </tr>
-      </table>
-    </div>
+      </tbody>
+    </v-table>
   </main>
 </template>
 
 <style scoped>
-  body {
-    background-color: #363636;
-  }
+.crypto-table {
+  width: 80%;
+  margin: 0 auto;
+}
 
-  .container {
-    display: flex;
-    justify-content: center;
-    height: 100vh;
-  }
-  
-  table {
-    width: 80%;
-    border: 1px solid #000;
-  }
-  
-  .table-header {
-    color: #fff;
-  }
-  
-  .crypto-table {
-    width: 80%;
-  }
-  
-  th {
-    background-color: #000;
-    color: #fff;
-  }
-  
-  td {
-    padding: 10px;
-  }
-  
-  .table-item:nth-child(even) {
-    color: #35abbb;
-  }
-  
-  .table-item:nth-child(odd) {
-    color: #fff;
-  }
-  
-  .table-item:nth-child(even) {
-    background-color: black;
-  }
-  
-  a {
-    color: lightblue;
-  }
-  
-  a:hover {
-    color: #fff;
-  }
-  
-  .title {
-    color: #35abbb;
-  }
+th {
+  border-bottom: 2px solid rgb(var(--v-theme-primary));
+  font-weight: 700;
+}
+
+tbody tr:hover td {
+  background-color: rgba(var(--v-theme-primary), 0.06);
+}
 </style>
